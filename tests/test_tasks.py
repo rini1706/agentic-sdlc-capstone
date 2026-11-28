@@ -86,9 +86,12 @@ def test_delete_task_then_get_404(client):
     assert client.get(f"/tasks/{created['id']}").status_code == 404
 
 
-def test_invalid_status_returns_422(client):
+def test_post_invalid_status_returns_422(client):
     response = client.post("/tasks", json={"title": "One", "status": "bogus"})
     assert response.status_code == 422
+
+
+def test_patch_invalid_status_returns_422(client):
     created = client.post("/tasks", json={"title": "One"}).json()
     response = client.patch(f"/tasks/{created['id']}", json={"status": "bogus"})
     assert response.status_code == 422
@@ -98,6 +101,24 @@ def test_patch_title_null_returns_422(client):
     created = client.post("/tasks", json={"title": "One"}).json()
     response = client.patch(f"/tasks/{created['id']}", json={"title": None})
     assert response.status_code == 422
+
+
+def test_patch_status_null_returns_422(client):
+    created = client.post("/tasks", json={"title": "One"}).json()
+    response = client.patch(f"/tasks/{created['id']}", json={"status": None})
+    assert response.status_code == 422
+
+
+def test_patch_description_null_clears_description(client):
+    created = client.post(
+        "/tasks", json={"title": "One", "description": "desc"}
+    ).json()
+    response = client.patch(f"/tasks/{created['id']}", json={"description": None})
+    assert response.status_code == 200
+    body = response.json()
+    assert body["description"] is None
+    assert body["title"] == "One"
+    assert body["status"] == "todo"
 
 
 def test_unknown_id_returns_404(client):
