@@ -14,20 +14,21 @@ code{background:#f3f3f3;padding:1px 4px;border-radius:3px}
 .ok{color:#116611;font-weight:bold}
 .warn{color:#a35a00;font-weight:bold}
 .bad{color:#a11;font-weight:bold}
-.box{border-left:5px solid #a35a00;background:#fff6e6;padding:8px 12px;margin:12px 0}
+.box{border-left:5px solid #116611;background:#eef8ee;padding:8px 12px;margin:12px 0}
 .note{font-size:13px;color:#555}
 </style>
 </head>
 <body>
 <h1>Workflow Execution Report</h1>
-<p><b>Workflow ID:</b> WF-2026-KAN-1 &nbsp; <b>JIRA:</b> KAN-1 (RP-REST API - Requirement Part1) &nbsp; <b>Branch:</b> <code>feature/KAN-1-task-management-api</code> &nbsp; <b>Date:</b> 2026-11-28 &nbsp; <b>Revision:</b> regenerated after PR creation</p>
-<p class="note">Sources: CLAUDE.md, context/workflow-context.json, docs/plans/KAN-1/*, src/*, tests/test_tasks.py, <code>git log --oneline --all</code>, <code>git status</code>, <code>git remote -v</code>, <code>git ls-remote origin</code>, and a read-only <code>gh pr view 1</code> / <code>gh repo view</code>. Only evidence found in these sources is reported. Anything not found is marked "not evidenced". The auditor did not execute pytest; test results are as recorded in verification.md and the context file.</p>
+<p><b>Workflow ID:</b> WF-2026-KAN-1 &nbsp; <b>JIRA:</b> KAN-1 (RP-REST API - Requirement Part1) &nbsp; <b>Report branch:</b> <code>chore/KAN-1-record-merge</code> (created from origin/main at merge commit <code>2dc4432</code>) &nbsp; <b>Date:</b> 2026-11-28 &nbsp; <b>Revision:</b> regenerated after PR #1 was merged</p>
+<p class="note">Sources: CLAUDE.md, context/workflow-context.json (working copy), docs/plans/KAN-1/*, src/*, tests/test_tasks.py, <code>git log --oneline --all</code>, <code>git remote -v</code>, <code>git status</code>, <code>git ls-remote origin</code>, <code>git show --stat</code> of c6461f9 and 2dc4432, and read-only <code>gh pr view 1</code> / <code>gh pr list --state all</code>. Only evidence found in these sources is reported. Anything not found is marked "not evidenced". The auditor did not execute pytest; test results are as recorded in verification.md and the context file.</p>
 
 <h2>1. Executive summary</h2>
 <div class="box">
-<b>The GitHub Pull Request exists and is OPEN (not merged):</b> <a href="https://github.com/rini1706/agentic-sdlc-capstone/pull/1">https://github.com/rini1706/agentic-sdlc-capstone/pull/1</a>, titled "KAN-1: Task Management REST API (FastAPI + SQLite)", base <code>main</code>, head <code>feature/KAN-1-task-management-api</code>, <code>mergedAt</code> null, not a draft (confirmed with <code>gh pr view</code> at audit time). Merging is not done and needs separate human approval (no approval for a merge is recorded).
+<b>PR #1 is MERGED:</b> <a href="https://github.com/rini1706/agentic-sdlc-capstone/pull/1">https://github.com/rini1706/agentic-sdlc-capstone/pull/1</a>, "KAN-1: Task Management REST API (FastAPI + SQLite)", base <code>main</code>, head <code>feature/KAN-1-task-management-api</code> (head commit <code>c6461f9</code>). Verified at audit time with <code>gh pr view 1</code>: state MERGED, mergedAt <code>2026-11-28T17:49:02Z</code>, merge commit <code>2dc4432bd6aa1b386ba3c139b02b41a504b357d5</code>, mergedBy <code>rini1706</code>. <code>git ls-remote origin</code> shows <code>refs/heads/main</code> = 2dc4432. It is the only PR (<code>gh pr list --state all</code>).
 </div>
-<p>Stages 1 to 8 are recorded as completed with the evidence below. Remaining items are housekeeping and honesty gaps (section 11): the report, the context file and four documentation fixes are not yet committed or pushed, so the content of PR #1 (head <code>ae49d61</code>) does not include them.</p>
+<p><b>How the merge happened (as reported to the auditor by the orchestrator; the auditor did not observe the conversation):</b> the user gave explicit approval to merge in chat. The orchestrator's own <code>gh pr merge</code> attempt was blocked by Claude Code's permission check, so the user performed the merge manually. GitHub confirms the merge was by <code>rini1706</code>; it does not show whether the web UI or CLI was used. That merge approval is not recorded in the context file's <code>approvals</code> array (see section 4).</p>
+<p>Stages 1 to 8 are recorded as completed with the evidence below. The four documentation fixes and the previous version of this report are already on <code>main</code> (commit <code>c6461f9</code>, included through merge <code>2dc4432</code>). <b>This regenerated report and the context-file merge update are not yet committed.</b> They are intended for a small follow-up PR from <code>chore/KAN-1-record-merge</code>; as of this audit no such commit or PR exists (the only PR is #1). Remaining gaps are in section 11.</p>
 
 <h2>2. Stage status</h2>
 <table>
@@ -35,30 +36,31 @@ code{background:#f3f3f3;padding:1px 4px;border-radius:3px}
 <tr><td>1. Requirements analysis</td><td>completed, approved</td><td>requirements.md (Approval Status: APPROVED, Gate 1)</td><td class="ok">Completed</td></tr>
 <tr><td>2. Architecture design</td><td>completed</td><td>architecture.md</td><td class="ok">Completed</td></tr>
 <tr><td>3. Design review</td><td>completed, APPROVED WITH CHANGES</td><td>design-review.md</td><td class="ok">Completed</td></tr>
-<tr><td>4. Implementation planning</td><td>completed, approved</td><td>impl-plan.md (header now reads "APPROVED (Approval Gate 2 ...)" in the working tree; the committed version still says "PENDING")</td><td class="ok">Completed</td></tr>
+<tr><td>4. Implementation planning</td><td>completed, approved</td><td>impl-plan.md (header reads "APPROVED (Approval Gate 2, 2026-11-28, explicit human approval)"; fix is on main via c6461f9)</td><td class="ok">Completed</td></tr>
 <tr><td>5. Development</td><td>completed</td><td>src/*, tests/test_tasks.py, commits 8dfdf3a, 088b841, 9501635, 07f5017</td><td class="ok">Completed</td></tr>
 <tr><td>6. Code review</td><td>completed, 1 iteration, no blockers, 3 minors</td><td>code-review.md ("BLOCKING FINDINGS: NO")</td><td class="ok">Completed</td></tr>
 <tr><td>7. Verification</td><td>completed, 14 passed, 0 failed</td><td>verification.md, changelog.md, pr-draft.md</td><td class="ok">Completed</td></tr>
-<tr><td>8. GitHub Pull Request</td><td>release: completed, approved, pr_created=true, pr_status "created, open, not merged"</td><td>PR #1 URL in context; <code>git ls-remote origin</code> shows <code>refs/pull/1/head</code> = ae49d61 and <code>refs/heads/main</code> = 18b9d5b; <code>gh pr view 1</code> state OPEN, mergedAt null. Created with gh v2.106.0 (authenticated as rini1706 per context).</td><td class="ok">Completed: PR created and open. Not merged.</td></tr>
-<tr><td>Audit (this report)</td><td>completed</td><td>this file</td><td class="ok">Completed (report itself not yet committed)</td></tr>
+<tr><td>8. GitHub Pull Request</td><td>release: completed, approved, pr_created=true, pr_status "merged", merge_commit 2dc4432bd6aa..., merged_at 2026-11-28T17:49:02Z, merged_by "rini1706 (user, manually)"</td><td><code>gh pr view 1</code>: MERGED, merge commit 2dc4432, mergedAt 2026-11-28T17:49:02Z, by rini1706, head c6461f9. <code>git ls-remote origin</code>: main = 2dc4432; refs/pull/1/head = c6461f9. Merge commit 2dc4432 has parents 18b9d5b and c6461f9. PR created with gh v2.106.0 (authenticated as rini1706 per context).</td><td class="ok">Completed: PR created and merged</td></tr>
+<tr><td>Audit (this report)</td><td>completed</td><td>this file</td><td class="warn">Completed; this revision is uncommitted (not yet in any PR)</td></tr>
 </table>
 
 <h2>3. Artifacts</h2>
+<p class="note">"On main" means the file is in the merged tree at <code>2dc4432</code> (checked with <code>git show --stat</code> of the merge against its first parent, plus the current working tree). The first column of commits shows where each artifact was introduced.</p>
 <table>
-<tr><th>Artifact</th><th>Path</th><th>Present</th><th>Committed</th></tr>
+<tr><th>Artifact</th><th>Path</th><th>Present</th><th>Committed / on main</th></tr>
 <tr><td>Requirements</td><td>docs/plans/KAN-1/requirements.md</td><td>Yes</td><td>Yes (18b9d5b)</td></tr>
 <tr><td>Architecture</td><td>docs/plans/KAN-1/architecture.md</td><td>Yes</td><td>Yes (18b9d5b)</td></tr>
 <tr><td>Design review</td><td>docs/plans/KAN-1/design-review.md</td><td>Yes</td><td>Yes (18b9d5b)</td></tr>
-<tr><td>Implementation plan</td><td>docs/plans/KAN-1/impl-plan.md</td><td>Yes</td><td>Yes (18b9d5b); header fix is uncommitted</td></tr>
+<tr><td>Implementation plan</td><td>docs/plans/KAN-1/impl-plan.md</td><td>Yes</td><td>Yes (18b9d5b; header fix in c6461f9)</td></tr>
 <tr><td>Code review</td><td>docs/plans/KAN-1/code-review.md</td><td>Yes</td><td>Yes (ae49d61)</td></tr>
-<tr><td>Verification report</td><td>docs/plans/KAN-1/verification.md</td><td>Yes</td><td>Yes (ae49d61); wording fix is uncommitted</td></tr>
-<tr><td>Changelog</td><td>docs/plans/KAN-1/changelog.md</td><td>Yes</td><td>Yes (ae49d61); schema-name fix is uncommitted</td></tr>
-<tr><td>PR draft</td><td>docs/plans/KAN-1/pr-draft.md</td><td>Yes</td><td>Yes (ae49d61); schema-name fix is uncommitted</td></tr>
+<tr><td>Verification report</td><td>docs/plans/KAN-1/verification.md</td><td>Yes</td><td>Yes (ae49d61; wording fix in c6461f9)</td></tr>
+<tr><td>Changelog</td><td>docs/plans/KAN-1/changelog.md</td><td>Yes</td><td>Yes (ae49d61; schema-name fix in c6461f9)</td></tr>
+<tr><td>PR draft</td><td>docs/plans/KAN-1/pr-draft.md</td><td>Yes</td><td>Yes (ae49d61; schema-name fix in c6461f9)</td></tr>
 <tr><td>Source</td><td>src/__init__.py, database.py, schemas.py, main.py; requirements.txt; pytest.ini</td><td>Yes</td><td>Yes (8dfdf3a, 088b841, 9501635)</td></tr>
 <tr><td>Tests</td><td>tests/test_tasks.py (14 test functions)</td><td>Yes</td><td>Yes (07f5017, ae49d61)</td></tr>
-<tr><td>Workflow state</td><td>context/workflow-context.json</td><td>Yes</td><td class="warn">Modified, uncommitted (committed version is the early "implementation in progress" state)</td></tr>
-<tr><td>Workflow report</td><td>docs/workflow-report-WF-2026-KAN-1.html</td><td>Yes (this file)</td><td class="warn">No, untracked</td></tr>
-<tr><td>GitHub PR</td><td>https://github.com/rini1706/agentic-sdlc-capstone/pull/1</td><td>Yes (open)</td><td>n/a (head commit ae49d61 pushed)</td></tr>
+<tr><td>Workflow state</td><td>context/workflow-context.json</td><td>Yes</td><td>Yes, an earlier final-state version is on main (c6461f9). The working copy has one further modified line (release stage records the merge); <span class="warn">that change is uncommitted</span>.</td></tr>
+<tr><td>Workflow report</td><td>docs/workflow-report-WF-2026-KAN-1.html</td><td>Yes (this file)</td><td>The previous version is on main (c6461f9). <span class="warn">This regenerated version is uncommitted.</span></td></tr>
+<tr><td>GitHub PR</td><td>https://github.com/rini1706/agentic-sdlc-capstone/pull/1</td><td>Yes</td><td>Merged into main as 2dc4432</td></tr>
 </table>
 <p><b>Artifact name differences:</b> impl-plan.md planned <code>test-results.md</code>, <code>verification-report.md</code>, <code>workflow-execution-report.md</code> and <code>pr-description.md</code>. The files actually produced are <code>verification.md</code> and <code>pr-draft.md</code> (the workflow's names), plus <code>changelog.md</code>. <code>test-results.md</code> does not exist; its content is inside verification.md. The workflow report is at <code>docs/workflow-report-WF-2026-KAN-1.html</code> rather than in STORY_DIR.</p>
 
@@ -66,17 +68,20 @@ code{background:#f3f3f3;padding:1px 4px;border-radius:3px}
 <table>
 <tr><th>Gate</th><th>Recorded</th><th>Approver / date</th><th>Note recorded in context</th></tr>
 <tr><td>1. Requirements</td><td>approved: true</td><td>user, 2026-11-28</td><td>Approved via AskUserQuestion, including deviation: description and status optional on POST. requirements.md also states "APPROVED. Explicit human approval given at Approval Gate 1".</td></tr>
-<tr><td>2. Implementation plan</td><td>approved: true</td><td>user, 2026-11-28</td><td>Approved via AskUserQuestion; covers baseline commit on main and feature-branch commits, no pushes.</td></tr>
-<tr><td>3. Final PR review</td><td>approved: true</td><td>user, 2026-11-28</td><td>Approved PR draft for manual submission; PR NOT created (gh missing, GitHub MCP failed, no remote). No push, no merge. <span class="note">(This note describes the state at Gate 3 and is now superseded; see below.)</span></td></tr>
+<tr><td>2. Implementation plan</td><td>approved: true</td><td>user, 2026-11-28</td><td>Approved via AskUserQuestion; covers baseline commit on main and feature-branch commits, no pushes. impl-plan.md header also records Gate 2 approval.</td></tr>
+<tr><td>3. Final PR review</td><td>approved: true</td><td>user, 2026-11-28</td><td>Approved PR draft for manual submission. At the time of approval the PR was NOT created; PR #1 was created afterwards on the user's separate request. The note ends "No merge", which was true at that time and is superseded by the merge below.</td></tr>
+<tr><td>Merge of PR #1</td><td class="warn">Not in the <code>approvals</code> array</td><td>user, chat, 2026-11-28 (reported by orchestrator)</td><td>Explicit user approval to merge was given in chat, per the orchestrator. It is not recorded in <code>approvals</code>. The context <code>stages.release</code> entry records the merge itself ("merged_by": "rini1706 (user, manually)"). The auditor cannot verify the chat; this approval is "not evidenced" in any repository file.</td></tr>
 </table>
-<p><b>Sequence of events after Gate 3 (as reported to the auditor by the orchestrator and consistent with repository state; the auditor did not observe the conversation):</b></p>
+<p><b>Sequence of events after Gate 3 (as reported to the auditor by the orchestrator and consistent with repository and GitHub state; the auditor did not observe the conversation):</b></p>
 <ol>
 <li>Gate 3 approved the PR draft. At that time no PR, no remote and no push existed.</li>
 <li>The user then separately asked for gh to be installed/authenticated. gh v2.106.0 turned out to be already installed at <code>C:\Program Files\GitHub CLI</code> (not on the shell PATH), authenticated as rini1706 (per context environment_notes).</li>
-<li>The user chose a new <b>public</b> repository <code>rini1706/agentic-sdlc-capstone</code>. Evidence at audit time: <code>git remote -v</code> shows <code>origin</code> at <code>https://github.com/rini1706/agentic-sdlc-capstone.git</code>; <code>gh repo view</code> reports visibility PUBLIC; <code>git ls-remote origin</code> shows <code>main</code> (18b9d5b) and <code>feature/KAN-1-task-management-api</code> (ae49d61) pushed.</li>
-<li>PR #1 was created (created 2026-11-28T17:43:27Z per <code>gh pr view</code>). A pre-push secret scan of tracked files and history that found nothing is reported by the orchestrator; the auditor did not re-run it and it is not recorded in any repository file ("not evidenced" in the repo).</li>
+<li>The user chose a new <b>public</b> repository <code>rini1706/agentic-sdlc-capstone</code>. Evidence: <code>git remote -v</code> shows <code>origin</code> at <code>https://github.com/rini1706/agentic-sdlc-capstone.git</code>; <code>git ls-remote origin</code> shows <code>main</code> and <code>feature/KAN-1-task-management-api</code> pushed.</li>
+<li>PR #1 was created (previously observed as created 2026-11-28T17:43:27Z via <code>gh pr view</code>). A pre-push secret scan of tracked files and history that found nothing is reported by the orchestrator; it is not recorded in any repository file ("not evidenced").</li>
+<li>The docs fixes and previous report version were committed as <code>c6461f9</code> on the feature branch (author Rini Paul, 2026-11-28 23:16:31 +0530) and pushed, so they became part of PR #1.</li>
+<li>The user gave explicit approval in chat to merge. The orchestrator's <code>gh pr merge</code> attempt was blocked by Claude Code's permission check. The user then merged PR #1 manually. GitHub shows merge commit 2dc4432 (2026-11-28 23:19:02 +0530 = 17:49:02Z) by rini1706.</li>
 </ol>
-<p class="note">No approval of the push, the repository creation or the visibility choice is recorded in the context file's <code>approvals</code> array; those choices are reported by the orchestrator as separate user decisions. The Gate 3 approval covered the PR draft, not those later actions. No merge approval exists. The only repository evidence of approvals is the <code>approvals</code> array in context/workflow-context.json (and the Gate 1 line in requirements.md and, in the working tree, the Gate 2 header in impl-plan.md). The context file is uncommitted.</p>
+<p class="note">No approval of the push, the repository creation or the visibility choice is recorded in the <code>approvals</code> array; those choices are reported by the orchestrator as separate user decisions. The only repository evidence of approvals is the <code>approvals</code> array in context/workflow-context.json, the Gate 1 line in requirements.md and the Gate 2 header in impl-plan.md.</p>
 
 <h2>5. Clarification Q&amp;A (from requirements.md, section 11)</h2>
 <table>
@@ -104,7 +109,7 @@ code{background:#f3f3f3;padding:1px 4px;border-radius:3px}
 <tr><th>ID</th><th>Finding</th><th>Disposition (per verification.md / pr-draft.md)</th></tr>
 <tr><td>M-1</td><td>Invalid-status test covered POST and PATCH in one test.</td><td>Addressed: split into two tests.</td></tr>
 <tr><td>M-2</td><td>No tests for PATCH <code>status: null</code> (422) or <code>description: null</code> (clears).</td><td>Addressed: two tests added.</td></tr>
-<tr><td>M-3</td><td><code>requirements.txt</code> unpinned.</td><td>Not changed; recorded as known limitation (requirements.txt confirmed unpinned).</td></tr>
+<tr><td>M-3</td><td><code>requirements.txt</code> unpinned.</td><td>Not changed; recorded as known limitation.</td></tr>
 </table>
 
 <h2>8. Test evidence</h2>
@@ -115,7 +120,7 @@ code{background:#f3f3f3;padding:1px 4px;border-radius:3px}
 <tr><td>Environment (recorded)</td><td>Python 3.11.9, pytest 9.2.0, pluggy 1.7.0, win32</td></tr>
 <tr><td>Executed by</td><td>Tester agent (verification.md)</td></tr>
 <tr><td>Independent re-run</td><td>Orchestrator re-ran pytest and recorded the same result (context: <code>independently_rerun_by_orchestrator: true</code>; changelog.md and pr-draft.md: 14 passed, same single warning)</td></tr>
-<tr><td>Auditor re-execution</td><td class="warn">Not performed (read-only audit). Tests were not re-run for this revision of the report.</td></tr>
+<tr><td>Auditor re-execution</td><td class="warn">Not performed (read-only audit). Tests were not re-run for this revision of the report, and not re-run against the merged main at 2dc4432.</td></tr>
 <tr><td>Test count cross-check</td><td>14 <code>def test_</code> functions in tests/test_tasks.py, consistent with 14 reported</td></tr>
 <tr><td>Warning</td><td>StarletteDeprecationWarning (httpx with starlette.testclient), third party</td></tr>
 <tr><td>CI on the PR</td><td>Not evidenced (no CI workflow or check results examined or recorded)</td></tr>
@@ -126,59 +131,61 @@ code{background:#f3f3f3;padding:1px 4px;border-radius:3px}
 <h2>9. Git history (<code>git log --oneline --all</code>) and remote state</h2>
 <table>
 <tr><th>Commit</th><th>Branch</th><th>Message</th></tr>
-<tr><td>ae49d61</td><td>feature/KAN-1-task-management-api (HEAD, also origin/feature/..., PR head)</td><td>docs(KAN-1): add review, verification and release docs; expand tests</td></tr>
+<tr><td>2dc4432</td><td>main (HEAD of this branch, also origin/main)</td><td>Merge pull request #1 from rini1706/feature/KAN-1-task-management-api (parents 18b9d5b and c6461f9)</td></tr>
+<tr><td>c6461f9</td><td>feature/KAN-1-task-management-api (also origin/feature/..., PR head at merge)</td><td>docs(KAN-1): fix doc inconsistencies and update workflow report after PR creation</td></tr>
+<tr><td>ae49d61</td><td>feature</td><td>docs(KAN-1): add review, verification and release docs; expand tests</td></tr>
 <tr><td>07f5017</td><td>feature</td><td>test(KAN-1): add happy-path API tests</td></tr>
 <tr><td>9501635</td><td>feature</td><td>feat(KAN-1): add task update and delete endpoints</td></tr>
 <tr><td>088b841</td><td>feature</td><td>feat(KAN-1): add task schemas and create/read endpoints</td></tr>
 <tr><td>8dfdf3a</td><td>feature</td><td>feat(KAN-1): add project setup and SQLite database module</td></tr>
-<tr><td>18b9d5b</td><td>main (also origin/main)</td><td>chore: add SDLC workflow scaffolding and KAN-1 planning docs</td></tr>
+<tr><td>18b9d5b</td><td>main (first parent of the merge)</td><td>chore: add SDLC workflow scaffolding and KAN-1 planning docs</td></tr>
 </table>
-<p>Branches: <code>main</code> (18b9d5b) and <code>feature/KAN-1-task-management-api</code> (ae49d61), both mirrored on <code>origin</code>. Remote: <code>origin</code> = <code>https://github.com/rini1706/agentic-sdlc-capstone.git</code> (public). Open PRs seen: #1. Merges: none. The impl-plan listed 6 planned commits; 6 exist, but the planned commit 6 (test results, code review, verification, workflow report) was delivered as ae49d61 without a workflow report. No commit exists yet for the current uncommitted changes.</p>
+<p>Local branches: <code>main</code>, <code>feature/KAN-1-task-management-api</code> and <code>chore/KAN-1-record-merge</code>. Remote branches: <code>origin/main</code> (2dc4432) and <code>origin/feature/KAN-1-task-management-api</code> (c6461f9); <code>chore/KAN-1-record-merge</code> is not on the remote (<code>git ls-remote origin</code> lists only HEAD, main, the feature branch and refs/pull/1/head). The feature branch was not deleted after the merge. Remote: <code>origin</code> = <code>https://github.com/rini1706/agentic-sdlc-capstone.git</code> (public per earlier <code>gh repo view</code>; not re-checked for this revision). PRs: only #1, MERGED. Branch <code>chore/KAN-1-record-merge</code> has no commits of its own yet (HEAD = 2dc4432); no follow-up PR exists. The impl-plan listed 6 planned commits on the feature path; the planned workflow report and the doc fixes were delivered afterwards in c6461f9 (a 7th commit).</p>
 
 <h2>10. Working tree state at time of audit</h2>
-<p><code>git status --short</code> output:</p>
+<p><code>git status --short</code> output (branch <code>chore/KAN-1-record-merge</code>) before this file was rewritten:</p>
 <ul>
-<li><code>M context/workflow-context.json</code>: modified, uncommitted. Committed version (18b9d5b) shows stage "implementation" in progress and two approvals. The working copy has the final state.</li>
-<li><code>M docs/plans/KAN-1/changelog.md</code>, <code>pr-draft.md</code> (<code>TaskOut</code> changed to <code>Task</code>), <code>impl-plan.md</code> (header now APPROVED), <code>verification.md</code> ("committed afterwards in ae49d61"): modified, uncommitted. Verified by <code>git diff</code>; each is a one-line fix.</li>
-<li><code>?? docs/codemie/</code>: untracked (an analytics JSON file); intentionally excluded from the commits; not part of the SDLC deliverables and not reviewed.</li>
-<li><code>?? docs/workflow-report-WF-2026-KAN-1.html</code>: this report, untracked.</li>
-<li>Because these changes are not committed or pushed, PR #1 still contains the pre-fix versions of the four documents and the early context file.</li>
+<li><code>M context/workflow-context.json</code>: one line changed (the <code>stages.release</code> entry now has pr_status "merged", merged_at, merged_by "rini1706 (user, manually)" and merge_commit). Not committed. Not edited by the auditor.</li>
+<li><code>?? docs/codemie/</code>: untracked (analytics output); intentionally excluded from commits; not part of the SDLC deliverables and not reviewed. It is not tracked on main.</li>
+<li>This regenerated report (<code>docs/workflow-report-WF-2026-KAN-1.html</code>) modifies the version already on main; it is also uncommitted.</li>
+<li>The four documentation fixes (changelog.md, pr-draft.md, impl-plan.md, verification.md) are no longer pending: they are in c6461f9 and on main. Checked in the working tree: no <code>TaskOut</code> remains in docs/plans/KAN-1 or src; impl-plan.md header says APPROVED; verification.md says changes were "committed afterwards in <code>ae49d61</code>".</li>
 </ul>
 
 <h2>11. Honest gaps and deviations</h2>
 <table>
 <tr><th>#</th><th>Gap / deviation</th><th>Status</th></tr>
-<tr><td>G-1</td><td><b>GitHub PR creation:</b> previously open. Now PR #1 exists and is open, created with gh v2.106.0 after Gate 3 (see section 4 for the sequence). <b>Not merged;</b> merge requires separate human approval, which is not recorded.</td><td class="ok">Closed (PR created). Merge pending.</td></tr>
+<tr><td>G-1</td><td><b>GitHub PR:</b> PR #1 was created and is MERGED (merge commit 2dc4432, 2026-11-28T17:49:02Z, by rini1706). Closed.</td><td class="ok">Closed</td></tr>
+<tr><td>G-1a</td><td><b>Merge circumstances:</b> explicit user approval to merge was given in chat (reported by the orchestrator, not evidenced in any repo file and not in the context <code>approvals</code> array). The orchestrator's <code>gh pr merge</code> was blocked by Claude Code's permission check; the user merged manually.</td><td class="warn">Noted (approval not evidenced in repo)</td></tr>
 <tr><td>G-1b</td><td>GitHub MCP server still fails to connect (HTTP 400, malformed Authorization header). It was not used; the PR was created through the gh CLI instead.</td><td class="warn">Open (unresolved, not used)</td></tr>
-<tr><td>G-1c</td><td>Sequence nuance: the PR was created after Gate 3, which approved the draft. The remote, public visibility and push were separate user choices made afterwards. Only the Gate 3 approval is in the context <code>approvals</code> array, and its note still describes the pre-PR state.</td><td class="warn">Noted</td></tr>
+<tr><td>G-1c</td><td>Sequence nuance: the PR was created after Gate 3, which approved the draft. The remote, public visibility, push and merge were separate user decisions made afterwards. Only the three gate approvals are in the context <code>approvals</code> array.</td><td class="warn">Noted</td></tr>
 <tr><td>G-2</td><td>Plan artifact names differed from workflow names; <code>verification.md</code> and <code>pr-draft.md</code> were used. <code>test-results.md</code>, <code>workflow-execution-report.md</code> not produced under those names.</td><td class="warn">Noted</td></tr>
 <tr><td>G-3</td><td>Deviation from JIRA: <code>description</code> and <code>status</code> are optional on POST (JIRA data model says Required: yes). Human-approved (Q3 and Gate 1).</td><td class="ok">Approved deviation</td></tr>
 <tr><td>G-4</td><td>FR-001..FR-004 and AC-005..AC-008 are derived, not in JIRA (JIRA defines FR-005..FR-008 only). Human accepted them (Q1).</td><td class="ok">Approved, derived</td></tr>
-<tr><td>G-5</td><td>Uncommitted and unpushed: this report, <code>context/workflow-context.json</code>, and the four doc fixes (changelog.md, pr-draft.md, impl-plan.md, verification.md). Untracked <code>docs/codemie/</code> is intentionally excluded.</td><td class="warn">Open</td></tr>
-<tr><td>G-6</td><td>Code review was static only. Test execution evidence rests on tester and orchestrator records. The auditor did not re-run tests for this revision.</td><td class="warn">Noted</td></tr>
+<tr><td>G-5</td><td>Uncommitted: this regenerated report and the context-file merge update (<code>chore/KAN-1-record-merge</code>). They are intended for a small follow-up PR. No commit, push or PR for them exists yet. The earlier gap (four doc fixes and previous report uncommitted/unpushed, missing from PR #1) is resolved: they are on main via c6461f9 / 2dc4432. <code>docs/codemie/</code> remains untracked and intentionally excluded.</td><td class="warn">Open</td></tr>
+<tr><td>G-6</td><td>Code review was static only. Test execution evidence rests on tester and orchestrator records. Tests were not re-run by the auditor, including on merged main. CI on the PR not evidenced.</td><td class="warn">Noted</td></tr>
 <tr><td>G-7</td><td>M-3 (unpinned requirements) left unaddressed by decision.</td><td class="warn">Accepted limitation</td></tr>
-<tr><td>G-8</td><td>The pre-push secret scan result is reported by the orchestrator only; not independently evidenced in repository files. The repository is public.</td><td class="warn">Not evidenced by auditor</td></tr>
+<tr><td>G-8</td><td>The pre-push secret scan was performed by the orchestrator and is not evidenced in any repository file. The repository is public.</td><td class="warn">Not evidenced by auditor</td></tr>
 </table>
 
 <h2>12. Discrepancies between context and evidence</h2>
-<p><b>Resolved since the previous report (verified in the working tree):</b></p>
+<p><b>Resolved since the previous report (verified):</b></p>
 <ul>
-<li>Schema name: changelog.md and pr-draft.md now say <code>Task</code>, matching src/schemas.py (4 classes: <code>TaskStatus</code>, <code>TaskCreate</code>, <code>TaskUpdate</code>, <code>Task</code>). Resolved in working tree only.</li>
-<li>verification.md now says the test changes were committed afterwards in <code>ae49d61</code>. Resolved in working tree only.</li>
-<li>impl-plan.md header now reads "APPROVED (Approval Gate 2, 2026-11-28, explicit human approval)". Resolved in working tree only.</li>
-<li>Context release status (pr_created=true, PR URL, "created, open, not merged") and <code>current_stage: completed</code> match the remote evidence. The first two environment_notes (gh installed and authenticated; GitHub MCP not used) are consistent with it.</li>
+<li>Doc fixes now on main: changelog.md and pr-draft.md use <code>Task</code> (matches src/schemas.py); verification.md references <code>ae49d61</code>; impl-plan.md header is APPROVED. PR #1 contained them at merge (c6461f9 was its head).</li>
+<li>The earlier stale environment note "no remote; nothing pushed" has been replaced; the third environment_notes entry now reports the remote and pushed branches.</li>
+<li>The Gate 3 note was reworded to state that the PR was created afterwards and no longer claims "no push".</li>
+<li>Stage status, 14 tests, branch name, PR URL, <code>pr_created</code> and the merge fields (merge commit 2dc4432bd6aa1b386ba3c139b02b41a504b357d5, merged_at 2026-11-28T17:49:02Z) agree with GitHub.</li>
 </ul>
 <p><b>Still outstanding:</b></p>
 <ul>
-<li><b>Stale context note:</b> the third <code>environment_notes</code> entry still reads "git repo has 6 commits ... and no remote; nothing pushed". Git shows a remote (<code>origin</code>) and both branches pushed. The commit count (6) is correct; "no remote; nothing pushed" is now false.</li>
-<li><b>Stale Gate 3 note:</b> the approval note says "PR NOT created ... no remote ... No push". True when written; superseded by later events. Not contradictory as a historical record, but readers may misread it.</li>
-<li><b>Stale plan text:</b> impl-plan.md line 9 ("no commits yet and no remote") and section 6 ("PR Hand-off (no remote, no gh)") describe the plan-time state; they were not updated and are no longer current. Section 6 is a plan, so this is historical rather than an error.</li>
-<li><b>Committed vs working tree:</b> the pushed commits (and so PR #1) contain the old context file and the unfixed documents (<code>TaskOut</code>, "PENDING" header, "not committed" wording) until the fixes are committed and pushed.</li>
-<li>No other mismatches found: the context's artifact list, 14 tests, release commit ae49d61, branch name, PR URL and pr_created=true agree with the repository and remote.</li>
+<li><b>Stale environment note:</b> the third <code>environment_notes</code> entry in the working copy still ends "PR #1 open, not merged". That is now false. The auditor was told not to edit the context file, so it was not corrected.</li>
+<li><b>Release commit field:</b> <code>stages.release.release_commit</code> is <code>ae49d61</code>, but the PR head at merge was <code>c6461f9</code> and the merge commit is <code>2dc4432</code>. ae49d61 is the commit that introduced the release docs, so this is not wrong, but it differs from the final PR head.</li>
+<li><b>Merge approval:</b> not in the <code>approvals</code> array (see G-1a).</li>
+<li><b>Stale plan text:</b> impl-plan.md line 11 ("no commits yet and no remote") and section 6 ("PR Hand-off (no remote, no gh)") describe the plan-time state and were not updated. This is historical, not an error.</li>
+<li><b>Context file in working copy vs main:</b> the working copy differs from main by one line (the release stage); main's version still says "created, open, not merged".</li>
 </ul>
 
 <h2>13. Final status</h2>
-<p>Requirements through verification: <span class="ok">completed with recorded evidence</span>. Release: <span class="ok">PR #1 created and open</span>, <span class="warn">not merged; merge needs separate human approval</span>. Audit: this report. Remaining: commit and push the report, context file and doc fixes; fix the stale environment note.</p>
+<p>Requirements through verification: <span class="ok">completed with recorded evidence</span>. Release: <span class="ok">PR #1 created and merged into main (2dc4432) by the user, who merged manually after the orchestrator's merge attempt was blocked</span>. Audit: this report (revision after merge, uncommitted). Remaining: commit the report and context-file update through a small follow-up PR (not yet created); correct the stale "open, not merged" environment note in the context file; GitHub MCP unresolved; <code>docs/codemie/</code> untracked by design; tests not re-run by the auditor; secret scan not evidenced in the repo.</p>
 <p class="note">Generated by the SDLC Workflow Auditor. Co-authored workflow: Claude Code.</p>
 </body>
 </html>

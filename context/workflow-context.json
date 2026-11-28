@@ -11,7 +11,7 @@
     "implementation": { "status": "completed" },
     "code_review": { "status": "completed", "iterations": 1, "blocking_findings": false, "minor_findings": 3 },
     "verification": { "status": "completed", "tests_executed": true, "passed": 14, "failed": 0, "independently_rerun_by_orchestrator": true },
-    "release": { "status": "completed", "approved": true, "pr_status": "created, open, not merged", "pr_created": true, "pr_url": "https://github.com/rini1706/agentic-sdlc-capstone/pull/1", "release_commit": "ae49d61" },
+    "release": { "status": "completed", "approved": true, "pr_status": "merged", "merged_at": "2026-11-28T17:49:02Z", "merged_by": "rini1706 (user, manually)", "merge_commit": "2dc4432bd6aa1b386ba3c139b02b41a504b357d5", "pr_created": true, "pr_url": "https://github.com/rini1706/agentic-sdlc-capstone/pull/1", "release_commit": "ae49d61" },
     "audit": { "status": "completed" }
   },
   "artifacts": {
@@ -48,11 +48,18 @@
       "approved_by": "user",
       "timestamp": "2026-11-28",
       "note": "Approved PR draft for manual submission. At the time of approval the PR was NOT created (gh not on PATH, GitHub MCP failed, no remote). PR #1 was created afterwards on the user's separate request (see stages.release.pr_url). No merge."
+    },
+    {
+      "gate": "pr_merge",
+      "approved": true,
+      "approved_by": "user",
+      "timestamp": "2026-11-28",
+      "note": "User said 'merge it' in chat. The orchestrator's gh pr merge was blocked by the permission check, so the user merged PR #1 manually (merge commit 2dc4432)."
     }
   ],
   "environment_notes": [
     "gh CLI v2.106.0 was already installed (not on shell PATH; at C:\\Program Files\\GitHub CLI), authenticated as rini1706; PR created with it after Gate 3 approval and user's follow-up request",
     "github MCP server failed to connect (400 Authorization header badly formatted); not used",
-    "git repo has 6 commits (main baseline + 5 on feature/KAN-1-task-management-api) ; remote origin = https://github.com/rini1706/agentic-sdlc-capstone (public); main and feature branch pushed; PR #1 open, not merged"
+    "git repo has 6 commits (main baseline + 5 on feature/KAN-1-task-management-api) ; remote origin = https://github.com/rini1706/agentic-sdlc-capstone (public); main and feature branch pushed; PR #1 merged (2dc4432)"
   ]
 }
