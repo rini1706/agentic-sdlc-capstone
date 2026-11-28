@@ -8,7 +8,7 @@ Date: 2026-11-28
 
 - Project setup: `requirements.txt`, `pytest.ini`, `src/__init__.py`.
 - SQLite database module `src/database.py` (tasks table with `INTEGER PRIMARY KEY AUTOINCREMENT` and a status CHECK constraint; DB path read from `TASKS_DB_PATH` at call time).
-- Pydantic schemas `src/schemas.py` (`TaskStatus` enum, `TaskCreate`, `TaskUpdate`, `TaskOut`; PATCH rejects explicit null for `title` and `status`).
+- Pydantic schemas `src/schemas.py` (`TaskStatus` enum, `TaskCreate`, `TaskUpdate`, `Task`; PATCH rejects explicit null for `title` and `status`).
 - FastAPI endpoints in `src/main.py`:
   - `POST /tasks` (201)
   - `GET /tasks` (200)

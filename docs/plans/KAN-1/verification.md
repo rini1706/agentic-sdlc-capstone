@@ -49,7 +49,7 @@ Each test uses a `client` fixture that sets `TASKS_DB_PATH` to a file in pytest'
 
 ## Test Changes Made During Verification
 
-Changes to `tests/test_tasks.py` (not committed; `src/` was not modified):
+Changes to `tests/test_tasks.py` (committed afterwards in `ae49d61`; `src/` was not modified):
 
 - Split `test_invalid_status_returns_422` into `test_post_invalid_status_returns_422` and `test_patch_invalid_status_returns_422` (code-review M-1).
 - Added `test_patch_status_null_returns_422` (code-review M-2).

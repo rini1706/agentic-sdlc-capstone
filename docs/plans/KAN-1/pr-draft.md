@@ -9,7 +9,7 @@ JIRA: https://rinimpaul.atlassian.net/jira/browse/KAN-1
 ## Changes Made
 
 - `src/database.py`: SQLite setup, tasks table (auto-increment id, status CHECK constraint), DB path read from `TASKS_DB_PATH` at call time.
-- `src/schemas.py`: `TaskStatus` enum (`todo`, `in_progress`, `done`), `TaskCreate`, `TaskUpdate` (explicit null rejected for `title` and `status`), `TaskOut`.
+- `src/schemas.py`: `TaskStatus` enum (`todo`, `in_progress`, `done`), `TaskCreate`, `TaskUpdate` (explicit null rejected for `title` and `status`), `Task`.
 - `src/main.py`: endpoints `POST /tasks` (201), `GET /tasks`, `GET /tasks/{id}`, `PATCH /tasks/{id}`, `DELETE /tasks/{id}` (`{"message": "Task deleted"}`), and the 404 body `{"detail": "Task with ID {id} does not exist"}`.
 - `requirements.txt`, `pytest.ini`, `src/__init__.py`: project setup.
 - `tests/test_tasks.py`: 14 happy-path tests, each using an isolated temporary database.

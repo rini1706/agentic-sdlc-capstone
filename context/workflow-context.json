@@ -2,23 +2,30 @@
   "workflow_id": "WF-2026-KAN-1",
   "jira_key": "KAN-1",
   "story_dir": "docs/plans/KAN-1",
-  "current_stage": "implementation",
+  "current_stage": "completed",
   "stages": {
     "requirements": { "status": "completed", "approved": true },
     "architecture": { "status": "completed" },
     "design_review": { "status": "completed", "verdict": "APPROVED WITH CHANGES", "architecture_modified": true },
     "implementation_plan": { "status": "completed", "approved": true, "branch": "feature/KAN-1-task-management-api" },
-    "implementation": { "status": "in_progress" },
-    "code_review": { "status": "pending", "iterations": 0 },
-    "verification": { "status": "pending" },
-    "release": { "status": "pending", "approved": false },
-    "audit": { "status": "pending" }
+    "implementation": { "status": "completed" },
+    "code_review": { "status": "completed", "iterations": 1, "blocking_findings": false, "minor_findings": 3 },
+    "verification": { "status": "completed", "tests_executed": true, "passed": 14, "failed": 0, "independently_rerun_by_orchestrator": true },
+    "release": { "status": "completed", "approved": true, "pr_status": "created, open, not merged", "pr_created": true, "pr_url": "https://github.com/rini1706/agentic-sdlc-capstone/pull/1", "release_commit": "ae49d61" },
+    "audit": { "status": "completed" }
   },
   "artifacts": {
     "requirements": "docs/plans/KAN-1/requirements.md",
     "architecture": "docs/plans/KAN-1/architecture.md",
     "design_review": "docs/plans/KAN-1/design-review.md",
-    "implementation_plan": "docs/plans/KAN-1/impl-plan.md"
+    "implementation_plan": "docs/plans/KAN-1/impl-plan.md",
+    "code_review": "docs/plans/KAN-1/code-review.md",
+    "verification": "docs/plans/KAN-1/verification.md",
+    "changelog": "docs/plans/KAN-1/changelog.md",
+    "pr_draft": "docs/plans/KAN-1/pr-draft.md",
+    "workflow_report": "docs/workflow-report-WF-2026-KAN-1.html",
+    "source": ["src/__init__.py", "src/database.py", "src/schemas.py", "src/main.py", "requirements.txt", "pytest.ini"],
+    "tests": ["tests/test_tasks.py"]
   },
   "approvals": [
     {
@@ -34,11 +41,18 @@
       "approved_by": "user",
       "timestamp": "2026-11-28",
       "note": "Approved via AskUserQuestion; covers baseline commit on main and feature-branch commits, no pushes"
+    },
+    {
+      "gate": "final_pr_review",
+      "approved": true,
+      "approved_by": "user",
+      "timestamp": "2026-11-28",
+      "note": "Approved PR draft for manual submission. At the time of approval the PR was NOT created (gh not on PATH, GitHub MCP failed, no remote). PR #1 was created afterwards on the user's separate request (see stages.release.pr_url). No merge."
     }
   ],
   "environment_notes": [
-    "gh CLI not installed; PR must be submitted manually unless installed",
-    "github MCP server failed to connect (400 Authorization header badly formatted)",
-    "git repo has no commits and no remote"
+    "gh CLI v2.106.0 was already installed (not on shell PATH; at C:\\Program Files\\GitHub CLI), authenticated as rini1706; PR created with it after Gate 3 approval and user's follow-up request",
+    "github MCP server failed to connect (400 Authorization header badly formatted); not used",
+    "git repo has 6 commits (main baseline + 5 on feature/KAN-1-task-management-api) ; remote origin = https://github.com/rini1706/agentic-sdlc-capstone (public); main and feature branch pushed; PR #1 open, not merged"
   ]
 }
