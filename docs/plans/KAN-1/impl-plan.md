@@ -2,9 +2,11 @@
 
 Workflow ID: WF-2026-KAN-1
 Inputs: requirements.md (APPROVED), architecture.md (revised by design review), design-review.md (APPROVED WITH CHANGES)
-Approval Status: PENDING human approval (Approval Gate 2). Reported to the orchestrator; not self-approved.
+Approval Status: APPROVED (Approval Gate 2, 2026-11-28, explicit human approval).
 
 ## 1. Environment Facts
+
+> Snapshot at planning time. Superseded after Gate 3: the repo now has commits, `gh` is available, and PR #1 (https://github.com/rini1706/agentic-sdlc-capstone/pull/1) was created on the user's request. Section 6 is kept as originally written.
 
 - The git repo is on `main` with no commits yet and no remote.
 - `gh` is not installed.
